@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: gms-license
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: ADMIN_SECRET
+        generateValue: true
+      - key: LICENSE_SECRET
+        value: ParziDev-GMS-LICENSE-v1-2026
