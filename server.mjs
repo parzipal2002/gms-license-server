@@ -183,8 +183,12 @@ app.post('/activate', async (req, res) => {
       });
     }
 
+<<<<<<< HEAD
     const max = 1; // always one device — ignore any higher value stored earlier
     row.maxActivations = 1;
+=======
+    const max = row.maxActivations || 1;
+>>>>>>> 3a96d48a7d176c2b8e172891d0a03807413398bf
     if ((row.machines || []).length >= max) {
       return res.status(403).json({
         ok: false,
@@ -271,6 +275,7 @@ app.post('/admin/revoke', async (req, res) => {
   }
 });
 
+<<<<<<< HEAD
 
 /** Move an activation from oldMachineId → newMachineId (same key, same owner upgrading app). */
 app.post('/rebind', async (req, res) => {
@@ -309,6 +314,8 @@ app.post('/rebind', async (req, res) => {
   }
 });
 
+=======
+>>>>>>> 3a96d48a7d176c2b8e172891d0a03807413398bf
 app.post('/admin/reset-machine', async (req, res) => {
   try {
     if (req.headers['x-admin-secret'] !== ADMIN_SECRET) {
